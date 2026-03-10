@@ -1,0 +1,38 @@
+from collections import deque
+
+class Solution:
+    
+    # Function to detect cycle in an undirected graph.
+    def isCycle(self, V, edges):
+        
+        # Create adjacency list
+        adj = [[] for _ in range(V)]
+        for u, v in edges:
+            adj[u].append(v)
+            adj[v].append(u)
+        
+        visited = [False] * V
+        
+        # Check all components
+        for i in range(V):
+            
+            if not visited[i]:
+                
+                # Queue will store (node, parent)
+                q = deque()
+                q.append((i, -1))
+                visited[i] = True
+                
+                while q:
+                    node, parent = q.popleft()
+                    
+                    for neighbour in adj[node]:
+                        
+                        if not visited[neighbour]:
+                            visited[neighbour] = True
+                            q.append((neighbour, node))
+                        
+                        elif neighbour != parent:
+                            return True   # Cycle found
+        
+        return False   # No cycle found
